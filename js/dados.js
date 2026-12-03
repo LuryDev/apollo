@@ -20,8 +20,8 @@ const SITE = {
   },
   telefoneFixo: { numero: "", exibir: "" },        // [CONFIRMAR] ex.: { numero: "551332000000", exibir: "(13) 3200-0000" }
 
-  endereco: {                                      // [CONFIRMAR] as fontes divergem. Sem CEP, de propósito.
-    linha: "Av. do Corretor de Imóveis, 372",
+  endereco: {                                      // TotalPass e Wellhub grafam "Av. dos Corretores de Imóveis"; o Instagram, "Av. do Corretor". Sem CEP, de propósito.
+    linha: "Av. dos Corretores de Imóveis, 372",
     bairro: "Jardim Samambaia",
     cidade: "Praia Grande",
     uf: "SP"
@@ -42,10 +42,13 @@ const SITE = {
     hero: ""                                       // ex.: "img/hero.webp" (foto real da estrutura é prioridade)
   },
 
-  // Horário de funcionamento. [CONFIRMAR]
+  // Horário de funcionamento (fonte: página da Apollo no TotalPass).
   // Formato: { abre: "06:00", fecha: "22:00" } | { fechado: true } | null (não informado)
   funcionamento: {
-    dom: null, seg: null, ter: null, qua: null, qui: null, sex: null, sab: null
+    dom: { fechado: true },
+    seg: { abre: "06:00", fecha: "23:00" }, ter: { abre: "06:00", fecha: "23:00" }, qua: { abre: "06:00", fecha: "23:00" },
+    qui: { abre: "06:00", fecha: "23:00" }, sex: { abre: "06:00", fecha: "23:00" },
+    sab: { abre: "06:00", fecha: "14:00" }
   },
 
   // Modalidades. "aulas" = horários das aulas [CONFIRMAR]:
@@ -84,8 +87,8 @@ const SITE = {
     ]
   },
 
-  // TotalPass e Wellhub. DESLIGADOS até a academia confirmar.
-  convenios: { totalPass: false, wellhub: false },
+  // TotalPass: a Apollo tem página de academia parceira lá, então está ligado. Wellhub: [CONFIRMAR].
+  convenios: { totalPass: true, wellhub: false },
 
   // Aplicativo do aluno (há um post de novidade no Instagram). Só ligue depois de confirmar.
   aplicativo: { mostrar: false, titulo: "Aplicativo da Apollo", texto: "" },

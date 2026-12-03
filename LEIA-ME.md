@@ -2,11 +2,12 @@
 
 Site de uma página (HTML, CSS e JavaScript puros, sem build para editar conteúdo), pensado para
 centralizar as informações da Apollo e levar o visitante ao WhatsApp. Para abrir no computador, rode
-`npx serve .` na pasta (ou use a extensão Live Server do VS Code). Abrir o `index.html` com duplo clique
-não funciona por completo, porque o JavaScript carrega o arquivo 3D como módulo.
+`npx serve .` na pasta (ou use a extensão Live Server do VS Code). Abrir o `index.html` com duplo clique também funciona.
 
 ## Como publicar
-1. **Vercel ou Netlify** (grátis): arraste a pasta inteira para o painel ou conecte ao GitHub. Não precisa de configuração.
+1. **Vercel ou Netlify** (grátis): envie a pasta inteira ou conecte ao GitHub. É um site estático, sem build:
+   na Vercel, deixe o *Framework Preset* como **Other** e **não preencha** Build Command nem Output Directory
+   (o `vercel.json` já diz isso). O comando `npm run build:3d` só serve para quem for alterar os objetos 3D.
 2. Aponte o domínio da Apollo para lá.
 3. Depois de ter o endereço final, troque o domínio em **quatro** lugares:
    `url` em `js/dados.js`, `canonical` e `og:url`/`og:image` em `index.html`, `robots.txt` e `sitemap.xml`.
@@ -36,12 +37,13 @@ Em `exemplos/dados-preenchido.js` há um exemplo com tudo ligado (valores fictí
 ## Confirmar com a academia antes de publicar
 Os itens abaixo estão com o dado que veio do Instagram ou desligados:
 
-- [ ] Endereço e telefone (as fontes divergem; o CEP foi omitido de propósito).
+- [ ] Endereço: o site usa "Av. dos Corretores de Imóveis, 372" (como no TotalPass e no Wellhub); o Instagram escreve "Av. do Corretor de Imóveis". O CEP foi omitido de propósito.
 - [ ] WhatsApp (13) 99736-1789 (é o do link do Instagram) e se há telefone fixo.
-- [ ] Horário de funcionamento por dia e horários das aulas (hoje: "peça no WhatsApp").
+- [ ] Horário de funcionamento: segunda a sexta 6h às 23h, sábado 6h às 14h, domingo fechado (vem da página do TotalPass; confirme se ainda vale).
+- [ ] Horários das aulas (hoje: "peça no WhatsApp").
 - [ ] Modalidades oferecidas (hoje: musculação, funcional e pilates, as dos destaques do Instagram) e os textos de cada uma.
 - [ ] Se pode divulgar planos e valores (`planos.mostrar` está **desligado**).
-- [ ] Se aceita TotalPass e Wellhub (**desligados**).
+- [ ] TotalPass está **ligado** (a Apollo tem página lá); Wellhub está **desligado** até confirmar.
 - [ ] Aplicativo do aluno (**desligado**; o post de novidade no Instagram não dá detalhes).
 - [ ] Textos da seção Estrutura (descrevem ambientes de forma genérica) e fotos reais da estrutura, dos equipamentos e dos professores.
 - [ ] Logo sem o enfeite de Natal, salvo em `img/logo.png`.

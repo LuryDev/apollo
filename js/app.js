@@ -494,8 +494,14 @@
   async function iniciar3D() {
     const alvos = $$('[data-cena]');
     if (!alvos.length) return;
-    let m;
-    try { m = await import('./3d.js'); } catch (e) { return; }
+    // script clássico (não módulo): funciona também abrindo o index.html direto do computador
+    const m = await new Promise((ok) => {
+      if (window.Apollo3D) return ok(window.Apollo3D);
+      const t = document.createElement('script');
+      t.src = 'js/3d.js'; t.onload = () => ok(window.Apollo3D); t.onerror = () => ok(null);
+      document.head.appendChild(t);
+    });
+    if (!m) return;
     // cada cena só é criada quando chega perto da tela (poupa memória e bateria)
     const io = new IntersectionObserver((es) => es.forEach((en) => {
       let c = cenas.find((x) => x.el === en.target);
