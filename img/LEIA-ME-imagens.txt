@@ -1,0 +1,9 @@
+Coloque aqui as imagens do site. Nomes sugeridos (depois, é só apontar em js/dados.js):
+
+  logo.png        logo da Apollo SEM o enfeite de Natal (pedir ao dono). Em dados.js: logo: "img/logo.png"
+  hero.webp       foto grande da estrutura (1920x1080).   Em dados.js: fotos.hero: "img/hero.webp"
+  musculacao.webp, funcional.webp, pilates.webp, recepcao.webp   fotos das modalidades e da estrutura
+  prof-nome.webp  retratos dos professores
+
+Dica: salve em WebP (squoosh.app converte de graça), largura máxima 1600 px, até ~200 KB cada.
+og.png (1200x630) é a imagem que aparece quando o link do site é compartilhado no WhatsApp/Instagram.

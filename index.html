@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Academia Apollo | Academia em Praia Grande, Jardim Samambaia | Musculação, funcional e pilates</title>
+<meta name="description" content="Academia Apollo, no Jardim Samambaia, em Praia Grande - SP. Musculação, funcional e pilates, nota 4,8 no Google. Veja horários, estrutura e chame no WhatsApp.">
+<meta name="theme-color" content="#0B0B10">
+<link rel="canonical" href="https://www.academiaapollo.com.br/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Academia Apollo">
+<meta property="og:title" content="Academia Apollo | A melhor academia da Baixada">
+<meta property="og:description" content="Musculação, funcional e pilates no Jardim Samambaia, em Praia Grande. Nota 4,8 no Google. Chame no WhatsApp.">
+<meta property="og:url" content="https://www.academiaapollo.com.br/">
+<meta property="og:image" content="https://www.academiaapollo.com.br/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="fonts/barlow-condensed-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Faixa de aviso (feriados). O texto vem de SITE.aviso em js/dados.js; vazio = escondida. -->
+<div class="aviso" data-aviso hidden>
+  <p data-aviso-texto></p>
+  <button type="button" class="aviso-fechar" aria-label="Fechar aviso" data-aviso-fechar>Fechar</button>
+</div>
+
+<header class="topo" id="topo-site">
+  <div class="progresso" aria-hidden="true"></div>
+  <div class="topo-in">
+    <a class="marca" href="#topo" data-marca></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>
+      <span class="burger-barras" aria-hidden="true"></span><span class="sr">Menu</span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#modalidades">Modalidades</a>
+      <a href="#estrutura">Estrutura</a>
+      <a href="#horarios">Horários</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#onde">Onde estamos</a>
+      <a class="btn btn-wa menu-wa" data-wa data-wa-ev="menu"><span><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo" aria-labelledby="h-hero">
+  <div class="hero-fundo" aria-hidden="true">
+    <!-- Foto real da estrutura: preencher SITE.fotos.hero em js/dados.js (img/hero.webp) -->
+    <img class="hero-foto" data-hero-foto alt="" hidden width="1920" height="1080" decoding="async">
+    <i class="laje laje-azul" data-px="0.18"></i>
+    <i class="laje laje-laranja" data-px="0.34"></i>
+    <i class="laje laje-amarela" data-px="0.08"></i>
+  </div>
+
+  <div class="hero-cena" data-cena="hero" aria-hidden="true">
+    <svg class="cena-fallback" viewBox="0 0 48 48"><use href="#i-halter"/></svg>
+    <canvas></canvas>
+  </div>
+
+  <div class="hero-in wrap">
+    <h1 class="display hero-titulo" id="h-hero">
+      <span class="mk" style="--d:0">Faça parte da</span>
+      <span class="mk" style="--d:1">família Apollo.</span>
+    </h1>
+    <p class="hero-sub rv" style="--d:0">Musculação, funcional e pilates no Jardim Samambaia, em Praia Grande. Chame no WhatsApp e venha conhecer a Apollo.</p>
+    <div class="acoes rv" style="--d:1">
+      <a class="btn btn-wa btn-g" data-wa data-wa-ev="hero"><span><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Falar no WhatsApp</span></a>
+      <a class="btn btn-linha btn-g" href="#horarios"><span>Ver horários</span></a>
+    </div>
+  </div>
+
+  <ul class="indic wrap rv" style="--d:3" aria-label="Resumo da Apollo">
+    <li>
+      <svg class="i" aria-hidden="true"><use href="#i-estrela"/></svg>
+      <span><strong data-nota-txt>4,8</strong> no Google</span>
+      <small data-aval-txt>93 avaliações</small>
+    </li>
+    <li>
+      <svg class="i" aria-hidden="true"><use href="#i-cronometro"/></svg>
+      <span><strong data-aberto-titulo>Horários</strong></span>
+      <small data-aberto-sub>Consulte no WhatsApp</small>
+    </li>
+    <li>
+      <svg class="i" aria-hidden="true"><use href="#i-pino"/></svg>
+      <span><strong data-bairro>Jardim Samambaia</strong></span>
+      <small data-cidade>Praia Grande - SP</small>
+    </li>
+  </ul>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-trilho" data-ticker></div>
+</div>
+
+<!-- ============ MODALIDADES (painéis na horizontal) ============ -->
+<section class="mod" id="modalidades" aria-labelledby="h-mod" data-mod>
+  <div class="mod-pin">
+    <div class="mod-barra">
+      <h2 class="mod-h2" id="h-mod">Modalidades: musculação, funcional e pilates em Praia Grande</h2>
+      <ol class="mod-nav" data-mod-nav aria-label="Ir para a modalidade"></ol>
+    </div>
+    <div class="mod-trilho" data-mod-trilho></div>
+  </div>
+</section>
+
+<!-- ============ ESTRUTURA (imagem fixa + textos que passam) ============ -->
+<section class="est" id="estrutura" aria-labelledby="h-est">
+  <div class="wrap est-topo">
+    <h2 class="display h-sec" id="h-est"><span class="mk">A estrutura da</span> <span class="mk">academia no</span> <span class="mk">Jardim Samambaia</span></h2>
+    <p class="est-intro rv">Veja os ambientes onde você treina na Apollo, em Praia Grande.</p>
+  </div>
+  <!-- Trocar os desenhos pelas FOTOS REAIS da estrutura e dos equipamentos: SITE.estrutura[i].foto em js/dados.js -->
+  <div class="est-corpo wrap">
+    <div class="est-palco" data-est-palco aria-hidden="true"></div>
+    <div class="est-blocos" data-est-blocos></div>
+  </div>
+</section>
+
+<!-- ============ PLANOS ============ -->
+<section class="planos claro" id="planos" aria-labelledby="h-planos" data-planos>
+  <div class="wrap">
+    <h2 class="display h-sec" id="h-planos"><span class="mk">Planos e</span> <span class="mk">mensalidades</span></h2>
+    <div data-planos-corpo></div>
+    <div class="convenios" data-convenios hidden></div>
+  </div>
+</section>
+
+<!-- ============ PROFESSORES ============ -->
+<section class="prof" id="professores" aria-labelledby="h-prof" data-prof hidden>
+  <div class="wrap">
+    <h2 class="display h-sec" id="h-prof"><span class="mk">Quem treina</span> <span class="mk">com você</span></h2>
+    <ul class="prof-faixa" data-prof-lista></ul>
+  </div>
+</section>
+
+<!-- ============ PRIMEIRA VEZ ============ -->
+<section class="vez" id="primeira-vez" aria-labelledby="h-vez" data-vez>
+  <div class="wrap vez-grade">
+    <div class="vez-titulo">
+      <h2 class="display h-sec" id="h-vez"><span class="mk">Primeira vez</span> <span class="mk">na Apollo</span></h2>
+      <p class="rv">Nunca treinou, ou está voltando? O caminho é este.</p>
+      <div class="app-faixa" data-app hidden></div>
+    </div>
+    <ol class="linha" data-linha>
+      <span class="linha-trilho" aria-hidden="true"><i class="linha-fio" data-linha-fio></i></span>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ HORÁRIOS ============ -->
+<section class="hor" id="horarios" aria-labelledby="h-hor" data-hor>
+  <div class="wrap">
+    <h2 class="display h-sec" id="h-hor"><span class="mk">Horários da</span> <span class="mk">academia em</span> <span class="mk">Praia Grande</span></h2>
+    <div class="hor-painel" data-hor-painel></div>
+  </div>
+</section>
+
+<!-- ============ AVALIAÇÕES ============ -->
+<section class="aval" id="avaliacoes" aria-labelledby="h-aval" data-aval>
+  <div class="wrap aval-grade">
+    <div class="aval-nota">
+      <h2 class="sr" id="h-aval">O que dizem os alunos da Apollo</h2>
+      <p class="nota-gigante" aria-label="Nota 4,8 de 5 no Google"><span data-conta="4.8" data-casas="1">4,8</span></p>
+      <div class="estrelas" aria-hidden="true" data-estrelas></div>
+      <p class="aval-total"><strong data-conta="93" data-casas="0">93</strong> avaliações no Google</p>
+    </div>
+    <div class="aval-lado">
+      <div class="aval-lista" data-aval-lista hidden>
+        <div class="aval-carrossel" data-carrossel tabindex="0" aria-label="Avaliações dos alunos"></div>
+      </div>
+      <p class="aval-vazio" data-aval-vazio>Quem treina na Apollo avalia a academia no Google. Veja o que os alunos escrevem ou deixe a sua avaliação.</p>
+      <div class="aval-ctrl">
+        <a class="btn btn-escuro" data-avaliar target="_blank" rel="noopener"><span>Avaliar no Google</span></a>
+        <span class="aval-setas" data-aval-setas hidden>
+          <button type="button" class="seta" data-seta="-1" aria-label="Avaliação anterior"><svg class="i" aria-hidden="true"><use href="#i-seta-e"/></svg></button>
+          <button type="button" class="seta" data-seta="1" aria-label="Próxima avaliação"><svg class="i" aria-hidden="true"><use href="#i-seta-d"/></svg></button>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONDE ESTAMOS ============ -->
+<section class="onde" id="onde" aria-labelledby="h-onde">
+  <div class="wrap onde-grade">
+    <div class="onde-texto">
+      <h2 class="display h-sec" id="h-onde"><span class="mk">Onde fica a</span> <span class="mk">Apollo</span></h2>
+      <address class="rv"><span data-end-linha></span><br><span data-end-resto></span></address>
+      <p class="rv onde-tel" data-tel-bloco hidden>Telefone: <a data-tel></a></p>
+      <p class="rv onde-hor" data-onde-hor></p>
+      <div class="acoes rv">
+        <a class="btn btn-wa" data-wa data-wa-ev="onde"><span><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Falar no WhatsApp</span></a>
+        <a class="btn btn-linha" data-rota target="_blank" rel="noopener"><span>Como chegar</span></a>
+      </div>
+    </div>
+    <div class="onde-mapa cortina">
+      <iframe title="Mapa: Academia Apollo, Jardim Samambaia, Praia Grande" data-mapa loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq claro" id="duvidas" aria-labelledby="h-faq">
+  <div class="wrap faq-grade">
+    <h2 class="display h-sec" id="h-faq"><span class="mk">Perguntas</span> <span class="mk">frequentes</span></h2>
+    <div class="faq-lista" data-faq></div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="cta" aria-labelledby="h-cta">
+  <div class="cta-cena" data-cena="anilha" aria-hidden="true">
+    <svg class="cena-fallback" viewBox="0 0 48 48"><use href="#i-halter"/></svg>
+    <canvas></canvas>
+  </div>
+  <div class="wrap cta-in">
+    <h2 class="display cta-titulo" id="h-cta"><span class="mk">Vem treinar</span> <span class="mk">na Apollo.</span></h2>
+    <p class="rv">Chame no WhatsApp e combine sua primeira visita à academia no Jardim Samambaia.</p>
+    <a class="btn btn-escuro btn-g rv" data-wa data-wa-ev="cta"><span><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Falar no WhatsApp</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-grade">
+    <div class="rodape-marca">
+      <a class="marca" href="#topo" data-marca></a>
+      <p data-frase>A melhor academia da Baixada</p>
+    </div>
+    <div>
+      <h2 class="rodape-t">Contato</h2>
+      <ul class="rodape-lista">
+        <li><a data-wa data-wa-ev="rodape"><span data-wa-txt></span></a></li>
+        <li data-tel-rodape hidden><a data-tel></a></li>
+        <li><a data-ig target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg><span data-ig-txt></span></a></li>
+        <li><address><span data-end-linha></span><br><span data-end-resto></span></address></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="rodape-t">Navegação</h2>
+      <ul class="rodape-lista">
+        <li><a href="#modalidades">Modalidades</a></li>
+        <li><a href="#estrutura">Estrutura</a></li>
+        <li><a href="#horarios">Horários</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+        <li><a href="#onde">Onde estamos</a></li>
+        <li><a href="#duvidas">Perguntas frequentes</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap rodape-fim">
+    <p>&copy; <span data-ano></span> <span data-nome>Academia Apollo</span>. Praia Grande - SP.</p>
+    <p data-creditos hidden></p>
+  </div>
+</footer>
+
+<noscript><p class="sem-js">Este site precisa de JavaScript para mostrar contatos e horários. Procure a Academia Apollo no Instagram: @academiaapollo.oficial.</p></noscript>
+
+<!-- Ícones em traço (desenho próprio, chapado, sem brilho) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-halter" viewBox="0 0 48 48"><path d="M13 24h22M6 19v10M10 14v20M38 14v20M42 19v10"/></symbol>
+    <symbol id="i-kettlebell" viewBox="0 0 48 48"><path d="M17 19v-4a7 7 0 0 1 14 0v4"/><circle cx="24" cy="30" r="12"/><path d="M15 41h18"/></symbol>
+    <symbol id="i-bola" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24c6 4 11 6 17 6s11-2 17-6M24 7c-5 5-6 11-6 17s1 12 6 17"/></symbol>
+    <symbol id="i-cronometro" viewBox="0 0 48 48"><circle cx="24" cy="27" r="14"/><path d="M24 27l7-8M19 6h10M24 6v7M38 12l3 3"/></symbol>
+    <symbol id="i-pino" viewBox="0 0 48 48"><path d="M24 44s14-12 14-23a14 14 0 1 0-28 0c0 11 14 23 14 23z"/><circle cx="24" cy="21" r="5"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 48 48"><path d="M24 5l5.6 12.2 13.4 1.5-10 9 2.8 13.1L24 34l-11.8 6.8L15 27.7l-10-9 13.4-1.5z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 48 48"><path d="M7 41l3-9.5A17 17 0 1 1 16.5 38z"/><path d="M18 17c0 7 6 13 13 13l3-3-4.5-3-2 2c-2-1-4.5-3.5-5.5-5.5l2-2-3-4.5z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="10"/><circle cx="24" cy="24" r="8"/><path d="M35 13h.01"/></symbol>
+    <symbol id="i-seta-e" viewBox="0 0 48 48"><path d="M30 8L14 24l16 16"/></symbol>
+    <symbol id="i-seta-d" viewBox="0 0 48 48"><path d="M18 8l16 16-16 16"/></symbol>
+    <symbol id="i-pessoa" viewBox="0 0 48 48"><circle cx="24" cy="16" r="8"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13"/></symbol>
+  </defs>
+</svg>
+
+<script src="js/dados.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

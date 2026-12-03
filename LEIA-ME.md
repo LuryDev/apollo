@@ -1,0 +1,88 @@
+# Site da Academia Apollo
+
+Site de uma página (HTML, CSS e JavaScript puros, sem build para editar conteúdo), pensado para
+centralizar as informações da Apollo e levar o visitante ao WhatsApp. Para abrir no computador, rode
+`npx serve .` na pasta (ou use a extensão Live Server do VS Code). Abrir o `index.html` com duplo clique
+não funciona por completo, porque o JavaScript carrega o arquivo 3D como módulo.
+
+## Como publicar
+1. **Vercel ou Netlify** (grátis): arraste a pasta inteira para o painel ou conecte ao GitHub. Não precisa de configuração.
+2. Aponte o domínio da Apollo para lá.
+3. Depois de ter o endereço final, troque o domínio em **quatro** lugares:
+   `url` em `js/dados.js`, `canonical` e `og:url`/`og:image` em `index.html`, `robots.txt` e `sitemap.xml`.
+   (O `js/dados.js` já corrige canonical e Open Graph em tempo de execução, mas deixe o HTML certo também.)
+
+## Como editar o conteúdo
+**Tudo fica em `js/dados.js`.** Menu, rodapé, mapa, botões de WhatsApp, FAQ e os dados para o Google
+(JSON-LD) leem desse arquivo. Mudou ali, mudou no site inteiro. Campos vazios fazem o bloco sumir ou
+mostrar "chame no WhatsApp"; nada é inventado.
+
+| Quero... | Onde mexer |
+|---|---|
+| Mudar WhatsApp, endereço, nota do Google | `whatsapp`, `endereco`, `google` |
+| Avisar sobre feriado | `aviso: "texto"` (faixa amarela no topo; vazio = some) |
+| Horário de funcionamento (liga o "Aberto agora") | `funcionamento` |
+| Horários das aulas | `modalidades[].aulas` |
+| Mostrar planos e valores | `planos.mostrar: true` e preencher `planos.lista` |
+| TotalPass / Wellhub | `convenios.totalPass` / `convenios.wellhub` |
+| Professores | `professores` (sem dados, a seção some) |
+| Avaliações reais do Google | `avaliacoes` (cole nome, texto e estrelas) |
+| Aula experimental / avaliação física | `primeiraVez` |
+| Aplicativo do aluno | `aplicativo.mostrar` e `aplicativo.texto` |
+| Trocar os desenhos por fotos | `fotos.hero`, `modalidades[].foto`, `estrutura[].foto` (ver `img/LEIA-ME-imagens.txt`) |
+
+Em `exemplos/dados-preenchido.js` há um exemplo com tudo ligado (valores fictícios) para ver como fica.
+
+## Confirmar com a academia antes de publicar
+Os itens abaixo estão com o dado que veio do Instagram ou desligados:
+
+- [ ] Endereço e telefone (as fontes divergem; o CEP foi omitido de propósito).
+- [ ] WhatsApp (13) 99736-1789 (é o do link do Instagram) e se há telefone fixo.
+- [ ] Horário de funcionamento por dia e horários das aulas (hoje: "peça no WhatsApp").
+- [ ] Modalidades oferecidas (hoje: musculação, funcional e pilates, as dos destaques do Instagram) e os textos de cada uma.
+- [ ] Se pode divulgar planos e valores (`planos.mostrar` está **desligado**).
+- [ ] Se aceita TotalPass e Wellhub (**desligados**).
+- [ ] Aplicativo do aluno (**desligado**; o post de novidade no Instagram não dá detalhes).
+- [ ] Textos da seção Estrutura (descrevem ambientes de forma genérica) e fotos reais da estrutura, dos equipamentos e dos professores.
+- [ ] Logo sem o enfeite de Natal, salvo em `img/logo.png`.
+- [ ] Link "escrever avaliação" do Google (hoje o botão abre a busca da Apollo no Google Maps).
+- [ ] Domínio do site.
+
+## Deixar tudo igual no Google e no Instagram
+O site resolve a divergência dentro dele; falta alinhar o que está fora:
+
+1. **Google Meu Negócio** (business.google.com): em Informações, confira nome, endereço, telefone, horários e modalidades.
+   No campo "Site", coloque o endereço do site. Em "Mensagens/Agendamento", use o link do WhatsApp.
+2. **Instagram**: Editar perfil, campo "Site/Links": troque `wa.me/5513997361789` pelo endereço do site (o WhatsApp fica no botão do site). Confira endereço e telefone no botão de contato.
+3. Use os **mesmos** textos de endereço e telefone nos três lugares (copie de `js/dados.js`).
+4. Peça aos alunos satisfeitos que avaliem no Google: o site mostra a nota e leva direto ao Google.
+5. Depois de publicar, cadastre o site no **Google Search Console** e envie o `sitemap.xml`.
+
+## O que tem por dentro
+- **Animações de rolagem**: títulos em máscara (clip-path), cortinas nas imagens, textos em cascata, contadores, parallax no hero,
+  painéis de modalidades que correm na horizontal (viram pilha vertical no celular), imagem fixa trocando na Estrutura,
+  linha do tempo que se desenha e barra de progresso no topo (esta usa CSS `animation-timeline: scroll()` onde há suporte; JavaScript nos demais navegadores).
+  Só `transform`, `opacity` e `clip-path`; 400 a 700 ms; respeita `prefers-reduced-motion`.
+- **Objetos 3D** (Three.js): anilha e halter no hero e na chamada final, halter, kettlebell e bola nas modalidades.
+  Material fosco, sem brilho. Cada cena só liga quando aparece na tela. Em aparelhos **sem aceleração de GPU**
+  o 3D espera a primeira rolagem ou toque, para não pesar; sem 3D, o desenho em traço ocupa o lugar.
+  Para alterar as peças: edite `src3d/cena.js`, rode `npm install` e `npm run build` (gera `js/3d.js`).
+- **SEO local**: title, description, Open Graph, `theme-color`, JSON-LD `ExerciseGym` com endereço, telefone, horários e
+  `aggregateRating`, FAQPage (gerado das perguntas confirmadas), `sitemap.xml` e `robots.txt`. O JSON-LD é montado pelo JavaScript
+  a partir de `js/dados.js`; o Google executa JavaScript e lê normalmente.
+- **Acessibilidade**: link "Pular para o conteúdo", foco visível, contraste AA, rótulos nos controles, abas e carrossel por teclado.
+- **Medição** (Lighthouse, perfil mobile, no ambiente de montagem): Desempenho 100, Acessibilidade 100, Boas práticas 100, SEO 100.
+  Refaça em pagespeed.web.dev depois de publicar.
+
+## Estrutura de arquivos
+```
+index.html          página
+css/style.css       estilos
+js/dados.js         TODO o conteúdo editável
+js/app.js           monta a página, animações, 3D
+js/3d.js            Three.js empacotado (gerado de src3d/cena.js)
+fonts/              Barlow Condensed e Plus Jakarta Sans (hospedadas aqui)
+img/                og.png e, depois, logo e fotos
+exemplos/           dados de exemplo preenchidos
+CREDITOS.md         créditos de imagens, fontes e código
+```

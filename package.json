@@ -1,0 +1,11 @@
+{
+  "name": "academia-apollo-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site da Academia Apollo (Praia Grande - SP). HTML/CSS/JS estáticos.",
+  "scripts": {
+    "build": "esbuild src3d/cena.js --bundle --minify --format=esm --target=es2020 --outfile=js/3d.js",
+    "serve": "npx serve ."
+  },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "^0.187.0" }
+}

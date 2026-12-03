@@ -1,0 +1,118 @@
+/* ==========================================================================
+   ACADEMIA APOLLO  |  TODO o conteúdo editável do site fica neste arquivo.
+   Menu, rodapé, mapa, botões, JSON-LD (SEO) e FAQ leem daqui. Mudou aqui, mudou em tudo.
+
+   Itens marcados com [CONFIRMAR] ainda precisam da confirmação da academia.
+   Campo vazio ("" ou []) = o site esconde o bloco ou mostra "chame no WhatsApp".
+   ========================================================================== */
+
+const SITE = {
+  nome: "Academia Apollo",
+  frase: "A melhor academia da Baixada",          // editável
+  url: "https://www.academiaapollo.com.br",        // [CONFIRMAR] endereço real do site (canonical, sitemap, Open Graph)
+  logo: "",                                        // quando houver: "img/logo.png" (versão sem enfeite de Natal)
+  instagram: "academiaapollo.oficial",
+
+  whatsapp: {                                      // [CONFIRMAR] é o número do link do Instagram
+    numero: "5513997361789",                       // só dígitos, com 55 + DDD
+    exibir: "(13) 99736-1789",
+    mensagem: "Olá! Vim pelo site da Apollo e quero saber mais."
+  },
+  telefoneFixo: { numero: "", exibir: "" },        // [CONFIRMAR] ex.: { numero: "551332000000", exibir: "(13) 3200-0000" }
+
+  endereco: {                                      // [CONFIRMAR] as fontes divergem. Sem CEP, de propósito.
+    linha: "Av. do Corretor de Imóveis, 372",
+    bairro: "Jardim Samambaia",
+    cidade: "Praia Grande",
+    uf: "SP"
+  },
+
+  google: {
+    nota: 4.8,
+    avaliacoes: 93,
+    linkAvaliar: ""                                // [CONFIRMAR] link "Escrever avaliação" do Google. Vazio = busca da Apollo no Google Maps.
+  },
+
+  // Faixa de aviso no topo (feriados, mudança de horário). Vazio = faixa escondida.
+  // Exemplo: "Feriado de 25/12: a Apollo abre das 8h às 12h."
+  aviso: "",
+
+  // Fotos grandes (ver CREDITOS.md). Vazio = o site usa as ilustrações em linha.
+  fotos: {
+    hero: ""                                       // ex.: "img/hero.webp" (foto real da estrutura é prioridade)
+  },
+
+  // Horário de funcionamento. [CONFIRMAR]
+  // Formato: { abre: "06:00", fecha: "22:00" } | { fechado: true } | null (não informado)
+  funcionamento: {
+    dom: null, seg: null, ter: null, qua: null, qui: null, sex: null, sab: null
+  },
+
+  // Modalidades. "aulas" = horários das aulas [CONFIRMAR]:
+  //   { dias: ["seg","qua","sex"], hora: "07:00", nome: "Turma da manhã" }   (nome é opcional)
+  modalidades: [
+    {
+      id: "musculacao", nome: "Musculação", cor: "laranja", objeto: "halter", icone: "halter", foto: "",
+      descricao: "Aparelhos e pesos livres para ganhar força, massa e condicionamento no seu ritmo.",
+      aulas: []
+    },
+    {
+      id: "funcional", nome: "Funcional", cor: "azul", objeto: "kettlebell", icone: "kettlebell", foto: "",
+      descricao: "Treino que trabalha o corpo inteiro em movimentos do dia a dia: força, resistência, coordenação e fôlego.",
+      aulas: []
+    },
+    {
+      id: "pilates", nome: "Pilates", cor: "amarelo", objeto: "bola", icone: "bola", foto: "",
+      descricao: "Pilates com aparelhos, com foco em postura, flexibilidade e controle do movimento.",
+      aulas: []
+    }
+  ],
+
+  // Estrutura (galeria que troca a imagem ao rolar). Troque "foto" pelas fotos reais. [CONFIRMAR textos]
+  estrutura: [
+    { titulo: "Sala de musculação", texto: "Aparelhos e pesos livres para treinar força, massa e condicionamento.", icone: "halter", cor: "laranja", foto: "" },
+    { titulo: "Espaço funcional", texto: "Área aberta para treinos em circuito, com o peso do corpo e acessórios.", icone: "kettlebell", cor: "azul", foto: "" },
+    { titulo: "Studio de pilates", texto: "Aparelhos de pilates em um ambiente reservado para as aulas.", icone: "bola", cor: "amarelo", foto: "" },
+    { titulo: "Recepção", texto: "Quem chega é recebido pela equipe da Apollo e tira as dúvidas antes de começar.", icone: "cronometro", cor: "papel", foto: "" }
+  ],
+
+  // Planos e mensalidades. DESLIGADO até a academia autorizar.
+  planos: {
+    mostrar: false,
+    lista: [
+      // { nome: "Musculação", preco: "R$ 00,00", periodo: "por mês", itens: ["Acesso à sala de musculação", "..."] }
+    ]
+  },
+
+  // TotalPass e Wellhub. DESLIGADOS até a academia confirmar.
+  convenios: { totalPass: false, wellhub: false },
+
+  // Aplicativo do aluno (há um post de novidade no Instagram). Só ligue depois de confirmar.
+  aplicativo: { mostrar: false, titulo: "Aplicativo da Apollo", texto: "" },
+
+  // Professores. Sem dados, a seção some. Não invente nomes.
+  // { nome: "Nome", especialidade: "Musculação", foto: "img/prof-nome.webp" }
+  professores: [],
+
+  // "Primeira vez na Apollo": passos extras (só aparecem se ligados e confirmados).
+  primeiraVez: { aulaExperimental: false, avaliacaoFisica: false },
+
+  // Créditos de fotos de banco de imagem (aparece no rodapé). Ex.: "Fotos: Unsplash e Pexels." Vazio = não aparece.
+  creditosFotos: "",
+
+  // Avaliações reais, coladas do Google pelo dono. Vazio = o carrossel não aparece.
+  // { nome: "Nome do aluno", texto: "Texto da avaliação", estrelas: 5, quando: "há 2 meses" }
+  avaliacoes: [],
+
+  // Perguntas frequentes. Só respostas confirmadas. Marcação FAQPage gerada automaticamente.
+  // Tokens: {endereco} {whatsapp} {modalidades}
+  // "tipo" especial: "planos" (resposta muda com o interruptor), "feriado" (usa o aviso; some sem aviso), "convenios" (só se ligados)
+  faq: [
+    { p: "Onde fica a Academia Apollo?", r: "A Apollo fica na {endereco}. Na seção Onde estamos há o mapa e o botão Como chegar." },
+    { p: "Quais modalidades a Apollo oferece?", r: "{modalidades}." },
+    { p: "Como começo na Apollo?", r: "Chame a Apollo no WhatsApp, {whatsapp}, conte o que você procura e combine sua visita. A seção Primeira vez na Apollo mostra o caminho." },
+    { p: "Quanto custa a mensalidade?", tipo: "planos" },
+    { p: "A Apollo abre no feriado?", tipo: "feriado" },
+    { p: "A Apollo aceita TotalPass ou Wellhub?", tipo: "convenios" }
+  ]
+};
