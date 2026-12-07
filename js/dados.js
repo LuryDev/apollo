@@ -59,7 +59,7 @@ const SITE = {
   //   { dias: ["seg","qua","sex"], hora: "07:00", nome: "Turma da manhã" }   (nome é opcional)
   modalidades: [
     {
-      id: "musculacao", nome: "Musculação", cor: "laranja", objeto: "halter", icone: "halter", foto: "img/musculacao.webp",
+      id: "musculacao", nome: "Musculação", cor: "papel", objeto: "halter", icone: "halter", foto: "img/musculacao.webp",
       descricao: "Aparelhos e pesos livres para ganhar força, massa e condicionamento no seu ritmo.",
       aulas: []
     },
@@ -77,7 +77,7 @@ const SITE = {
 
   // Estrutura (galeria que troca a imagem ao rolar). Troque "foto" pelas fotos reais. [CONFIRMAR textos]
   estrutura: [
-    { titulo: "Sala de musculação", texto: "Aparelhos e pesos livres para treinar força, massa e condicionamento.", icone: "halter", cor: "laranja", foto: "img/sala-musculacao.webp" },
+    { titulo: "Sala de musculação", texto: "Aparelhos e pesos livres para treinar força, massa e condicionamento.", icone: "halter", cor: "papel", foto: "img/sala-musculacao.webp" },
     { titulo: "Espaço funcional", texto: "Área aberta para treinos em circuito, com o peso do corpo e acessórios.", icone: "kettlebell", cor: "azul", foto: "img/espaco-funcional.webp" },
     { titulo: "Studio de pilates", texto: "Aparelhos de pilates em um ambiente reservado para as aulas.", icone: "bola", cor: "amarelo", foto: "img/studio-pilates.webp" },
     { titulo: "Recepção", texto: "Quem chega é recebido pela equipe da Apollo e tira as dúvidas antes de começar.", icone: "cronometro", cor: "papel", foto: "img/recepcao.webp" }

@@ -14,8 +14,8 @@ import {
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-// tons do css/style.css, um pouco mais fechados (borracha e tinta de verdade não são tão vivas)
-const COR = { laranja: 0xD27A2C, azul: 0x2F3F70, amarelo: 0xD9AE4A, grafite: 0x2E3038, areia: 0xDDD5C6, cromo: 0xD5D8DE };
+// mesmos tons da logo usados no css/style.css
+const COR = { laranja: 0xF7931E, azul: 0x1B2FB5, amarelo: 0xFFC928, grafite: 0x2E3038, areia: 0xDDD5C6, cromo: 0xD5D8DE };
 
 /* ---------- texturas ---------- */
 function tela(w, h, pintar, repetir) {
@@ -206,9 +206,9 @@ function tubo(curva, raio, material, seg = 100, lados = 28) {
 }
 
 // origem no centro do corpo; a base fica em y = -0.86 e o alto da alça em y = 1.13
-function kettlebell() {
+function kettlebell(cor = COR.azul) {
   const g = new Group();
-  const ferro = pintado(COR.azul);
+  const ferro = pintado(cor);
   const p = [[0, -0.86], [0.44, -0.86], [0.49, -0.835]];
   for (let i = 0; i <= 30; i++) { const a = -0.86 + (i / 30) * (Math.PI / 2 + 0.86); p.push([Math.cos(a) * 0.76, -0.18 + Math.sin(a) * 0.72]); }
   g.add(torneado(p, ferro));
@@ -222,26 +222,26 @@ function kettlebell() {
   const pega = new CatmullRomCurve3([new Vector3(-0.28, 1.105, 0), new Vector3(-0.14, 1.127, 0), new Vector3(0, 1.13, 0), new Vector3(0.14, 1.127, 0), new Vector3(0.28, 1.105, 0)]);
   g.add(new Mesh(new TubeGeometry(pega, 40, 0.1105, 28, false), new MeshStandardMaterial({ color: 0xa9acb4, metalness: 1, roughness: 0.5, bumpMap: recartilhado([12, 8]), bumpScale: 1.8 })));
   [-1, 1].forEach((l) => {
-    const faixa = new Mesh(new TorusGeometry(0.119, 0.022, 12, 36), borracha(COR.amarelo, 3));
+    const faixa = new Mesh(new TorusGeometry(0.119, 0.022, 12, 36), borracha(COR.grafite, 3));
     faixa.position.set(l * 0.497, 0.70, 0); faixa.rotation.x = Math.PI / 2; g.add(faixa);
   });
   const selo = disco(0.29, 0.04, 0.016, borracha(COR.areia, 17));
   selo.rotation.x = Math.PI / 2; selo.position.set(0, -0.18, 0.748); g.add(selo);
   const n = new Mesh(new CircleGeometry(0.26, 48), new MeshStandardMaterial({
     transparent: true, roughness: 0.7, depthWrite: false,
-    map: (() => { const t = tela(256, 256, (x) => { x.fillStyle = '#26315C'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'italic 900 128px "Barlow Condensed", "Arial Narrow", sans-serif'; x.fillText('16', 124, 118); x.font = 'italic 800 46px "Barlow Condensed", sans-serif'; x.fillText('KG', 128, 196); }); t.colorSpace = SRGBColorSpace; return t; })()
+    map: (() => { const t = tela(256, 256, (x) => { x.fillStyle = '#1B2FB5'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'italic 900 128px "Barlow Condensed", "Arial Narrow", sans-serif'; x.fillText('16', 124, 118); x.font = 'italic 800 46px "Barlow Condensed", sans-serif'; x.fillText('KG', 128, 196); }); t.colorSpace = SRGBColorSpace; return t; })()
   }));
   n.position.set(0, -0.18, 0.771); g.add(n);
   return g;
 }
 
 // bola de vinil frisada, raio 0.8
-function bolaVinil() {
+function bolaVinil(cor = COR.areia) {
   const g = new Group();
-  const vinil = new MeshPhysicalMaterial({ color: COR.areia, roughness: 0.52, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.45, sheen: 0.4, sheenColor: 0xffffff, bumpMap: frisos(), bumpScale: 1.8 });
+  const vinil = new MeshPhysicalMaterial({ color: cor, roughness: 0.52, metalness: 0, clearcoat: 0.12, clearcoatRoughness: 0.55, envMapIntensity: 0.6, bumpMap: frisos(), bumpScale: 1.8 });
   const b = new Mesh(new SphereGeometry(0.8, 80, 64), vinil);
   g.add(b);
-  const pino = disco(0.04, 0.022, 0.009, borracha(0xBDB3A2, 2)); // válvula, discreta
+  const pino = disco(0.04, 0.022, 0.009, borracha(0x12207F, 2)); // válvula, discreta
   const dir = new Vector3(-0.2, 0.7, 0.68).normalize();
   pino.position.copy(dir).multiplyScalar(0.8);
   pino.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), dir);
@@ -250,12 +250,12 @@ function bolaVinil() {
 }
 
 // anel de pilates (arco fino com duas almofadas), raio externo ~0.8
-function anelPilates() {
+function anelPilates(cor = COR.azul) {
   const g = new Group();
-  g.add(new Mesh(new TorusGeometry(0.76, 0.04, 20, 120), pintado(COR.azul)));
+  g.add(new Mesh(new TorusGeometry(0.76, 0.04, 20, 120), pintado(cor)));
   [0, Math.PI].forEach((giro) => {
     [0.805, 0.69].forEach((r, i) => {
-      const almofada = new Mesh(new TorusGeometry(r, i ? 0.045 : 0.068, 20, 48, 0.62), borracha(COR.amarelo, 31));
+      const almofada = new Mesh(new TorusGeometry(r, i ? 0.045 : 0.068, 20, 48, 0.62), borracha(cor === COR.grafite ? COR.amarelo : COR.grafite, 31));
       almofada.rotation.z = giro - 0.31; g.add(almofada);
     });
   });
@@ -311,9 +311,9 @@ const CENAS = {
   // topo: a anilha grande chega rolando, a menor vem atrás e o halter cai e quica
   hero(raiz) {
     const R1 = 1.22, R2 = 0.8;
-    const a1 = anilha(R1, 0.34, COR.azul, '#EFE9DC', '20 KG');
-    const a2 = anilha(R2, 0.3, COR.areia, '#2F3F70', '10 KG');
-    const h = halter(COR.laranja); h.scale.setScalar(0.82);
+    const a1 = anilha(R1, 0.34, COR.areia, '#1B2FB5', '20 KG');
+    const a2 = anilha(R2, 0.3, COR.laranja, '#FFF6E8', '10 KG');
+    const h = halter(COR.amarelo); h.scale.setScalar(0.82);
     const suporte = new Group(); suporte.add(h);
     raiz.add(a1, a2, suporte);
     const s1 = sombra(raiz, 2.1, 0.75, 0.42), s2 = sombra(raiz, 1.4, 0.6, 0.4), s3 = sombra(raiz, 2.3, 0.95, 0.38);
@@ -366,7 +366,7 @@ const CENAS = {
   // funcional: swing de kettlebell (sai do chão, vai e volta e pousa)
   kettlebell(raiz) {
     const L = 1.99; // da base ao alto da alça
-    const eixo = new Group(), k = kettlebell();
+    const eixo = new Group(), k = kettlebell(COR.amarelo);
     k.position.y = -1.13;
     eixo.add(k);
     raiz.add(eixo);
@@ -389,9 +389,9 @@ const CENAS = {
   },
   // pilates: a bola cai macia (achata no toque), o anel chega rolando e depois "respira"
   bola(raiz) {
-    const base = new Group(), b = bolaVinil();
+    const base = new Group(), b = bolaVinil(COR.azul);
     base.add(b); b.position.y = 0.8;
-    const roda = new Group(), anel = anelPilates();
+    const roda = new Group(), anel = anelPilates(COR.grafite);
     roda.add(anel);
     raiz.add(base, roda);
     const s1 = sombra(raiz, 1.5, 1.1, 0.34), s2 = sombra(raiz, 1.0, 0.35, 0.3);
@@ -424,7 +424,7 @@ const CENAS = {
   // chamada final: a anilha pequena gira como moeda e deita no chão; a grande balança
   anilha(raiz) {
     const R1 = 1.18, R2 = 0.72, e2 = 0.28;
-    const a1 = anilha(R1, 0.36, COR.azul, '#EFE9DC', '25 KG');
+    const a1 = anilha(R1, 0.36, COR.areia, '#1B2FB5', '25 KG');
     const a2 = anilha(R2, e2, COR.laranja, '#FFF6E8', '5 KG');
     const gira = new Group(); gira.add(a2);
     raiz.add(a1, gira);
@@ -478,6 +478,7 @@ export function criar(canvas, tipo, opcoes = {}) {
   } catch (e) { return null; }
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = NeutralToneMapping;
+  renderer.toneMappingExposure = 0.86; // sem isso as cores vivas "lavam" onde a luz bate
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
   const cena = new Scene();
