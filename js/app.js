@@ -513,16 +513,24 @@
       document.head.appendChild(t);
     });
     if (!m) return;
+    // a animação começa quando a peça aparece de fato, e repete se a pessoa sair e voltar a ela
+    const fora = new WeakSet(alvos);
+    const vista = reduz ? null : new IntersectionObserver((es) => es.forEach((en) => {
+      const c = cenas.find((x) => x.el === en.target);
+      if (!en.isIntersecting) fora.add(en.target);
+      else if (c && en.intersectionRatio >= 0.35 && fora.has(en.target)) { fora.delete(en.target); c.inst.repetir(); }
+    }), { threshold: [0, 0.35] });
     // cada cena só é criada quando chega perto da tela (poupa memória e bateria)
     const io = new IntersectionObserver((es) => es.forEach((en) => {
       let c = cenas.find((x) => x.el === en.target);
       if (!c && en.isIntersecting) {
         const canvas = $('canvas', en.target);
-        const inst = canvas && m.criar(canvas, en.target.dataset.cena, { estatico: reduz });
+        const inst = canvas && m.criar(canvas, en.target.dataset.cena, { estatico: reduz, aguardar: !reduz });
         if (!inst) { io.unobserve(en.target); return; }
         en.target.classList.add('tem-3d');
         c = { el: en.target, inst, visivel: false };
         cenas.push(c);
+        if (vista) vista.observe(en.target);
         if (c.el.dataset.cena === 'hero' && !reduz && matchMedia('(pointer: fine)').matches) {
           $('.hero').addEventListener('pointermove', (ev) => {
             inst.ponteiro.x = (ev.clientX / innerWidth - 0.5) * 2;
@@ -535,6 +543,15 @@
       if (en.isIntersecting) aoRolar();
     }), { rootMargin: '160px' });
     alvos.forEach((el) => io.observe(el));
+    if (reduz) return;
+    // toque ou clique em cima da peça repete o movimento (no topo ela fica atrás do texto, por isso a conta pela posição)
+    document.addEventListener('click', (ev) => {
+      if (ev.target.closest('a, button, summary, input, label')) return;
+      cenas.forEach((c) => {
+        const r = c.el.getBoundingClientRect();
+        if (c.visivel && ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom) c.inst.repetir();
+      });
+    });
   }
 
   /* ---------- menu mobile ---------- */

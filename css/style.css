@@ -154,7 +154,7 @@ p { max-width: 62ch; }
 .laje-azul { left: -4%; width: 5%; background: var(--azul); display: none; }
 .laje-laranja { left: 6.5%; width: 1.4%; background: var(--laranja); }
 .laje-amarela { left: 3.8%; width: .9%; background: var(--amarelo); }
-.hero-cena { position: absolute; z-index: -1; right: 20%; bottom: 3%; width: min(32vw, 30rem); height: min(46svh, 28rem); }
+.hero-cena { position: absolute; z-index: -1; right: 0; bottom: 0; width: min(45vw, 46rem); height: min(70svh, 40rem); }
 .hero-in { position: relative; align-self: center; padding-block: 2rem; }
 .hero-titulo { font-size: clamp(3.7rem, 7.8vw, 7.4rem); line-height: .88; max-width: 6.2em; color: var(--tinta); }
 .hero-titulo .mk { display: block; }
@@ -170,13 +170,13 @@ p { max-width: 62ch; }
 .arte:has(img)::after { display: none; }
 .selo-foto { position: absolute; right: .6rem; bottom: .6rem; z-index: 3; padding: .2rem .55rem; background: rgba(255,255,255,.92); color: var(--tinta); font: 600 .72rem/1.4 var(--f-texto); }
 .hero > .selo-foto { bottom: auto; top: calc(var(--topo-h) + .8rem); }
-@media (min-width: 62.01rem) and (max-width: 80rem) { .hero-cena { bottom: 16%; right: 18%; } }
+@media (min-width: 62.01rem) and (max-width: 80rem) { .hero-cena { bottom: 12%; right: 0; width: 45vw; height: 56svh; } }
 @media (max-width: 62rem) {
   .hero { display: block; padding-top: var(--topo-h); min-height: 0; }
   .hero-fundo { position: relative; width: 100%; height: 44svh; min-height: 19rem; }
   .hero-foto { clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
   .laje { display: none; }
-  .hero-cena { position: absolute; z-index: 1; right: -4%; top: calc(var(--topo-h) + 44svh - 11rem); bottom: auto; width: 15rem; height: 14rem; }
+  .hero-cena { position: absolute; z-index: 1; right: -3%; top: calc(var(--topo-h) + 44svh - 16rem); bottom: auto; width: min(100%, 25rem); height: 19.5rem; }
   .hero > .selo-foto { left: .6rem; right: auto; }
   .hero-in { padding-block: 3rem 1.75rem; }
   .hero-titulo { font-size: clamp(3rem, 13vw, 5.5rem); }
@@ -224,8 +224,8 @@ p { max-width: 62ch; }
 .vis-arte svg { width: min(100%, 26rem); height: auto; stroke-width: .9; opacity: .35; }
 .painel-vis img.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .moldura { position: relative; justify-self: center; width: min(100%, 26rem); aspect-ratio: 4 / 5; border: .6rem solid var(--branco); box-shadow: 0 1.2rem 3rem -1.8rem rgba(30,32,48,.45); }
-.painel-vis.com-foto .cena { inset: auto; left: -22%; bottom: -8%; width: 70%; height: 52%; z-index: 2; }
-@media (max-width: 40rem) { .painel-vis.com-foto .cena { left: -8%; width: 62%; height: 46%; } }
+.painel-vis.com-foto .cena { inset: auto; left: -40%; bottom: -11%; width: 108%; height: 72%; z-index: 2; }
+@media (max-width: 899px) { .painel-vis.com-foto .cena { left: -7%; width: 92%; height: 60%; } }
 .painel .cena { position: absolute; inset: -6%; }
 @media (min-width: 56rem) and (max-width: 899px) {
   .painel { grid-template-columns: 1fr 1fr; align-items: center; }
@@ -247,6 +247,10 @@ p { max-width: 62ch; }
 /* cena 3D (canvas) e plano B em desenho */
 .cena-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .tem-3d .cena-fallback { display: none; }
+.tem-3d { cursor: pointer; }
+/* a imagem de reserva espera um pouco: se o 3D carregar logo, a entrada não é "estragada" por ela */
+@media (prefers-reduced-motion: no-preference) { .cena-fallback { animation: surgir .5s 3.5s both; } }
+@keyframes surgir { from { opacity: 0; } }
 .cena canvas, .hero-cena canvas, .cta-cena canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* ---------- ESTRUTURA ---------- */
@@ -427,8 +431,10 @@ p { max-width: 62ch; }
 .cta-titulo { font-size: clamp(3.4rem, 10vw, 8rem); line-height: .88; }
 .cta-titulo .mk { display: block; }
 .cta-titulo .mk + .mk { color: var(--azul); }
-.cta-cena { position: absolute; z-index: 1; right: 4%; bottom: 3%; width: min(44vw, 32rem); height: min(44vw, 32rem); }
-@media (max-width: 56rem) { .cta-cena { position: relative; right: auto; bottom: auto; width: min(100%, 22rem); height: 17rem; margin: 1.5rem auto 0; } }
+.cta-cena { position: absolute; z-index: 1; right: 0; bottom: 0; width: min(47vw, 44rem); height: min(46vw, 36rem); }
+@media (min-width: 56.01rem) { .cta-in > p { max-width: min(28rem, 48vw); } }
+@media (min-width: 56.01rem) and (max-width: 72rem) { .cta-cena { width: 43vw; } }
+@media (max-width: 56rem) { .cta-cena { position: relative; right: auto; bottom: auto; width: min(100%, 28rem); height: 22rem; margin: 1.5rem auto 0; } }
 
 /* ---------- RODAPÉ ---------- */
 .rodape { background: var(--areia) var(--grao); border-top: .4rem solid var(--azul); padding-top: clamp(3rem, 6vw, 5rem); }

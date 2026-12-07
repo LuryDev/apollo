@@ -92,5 +92,6 @@ CREDITOS.md         créditos de imagens, fontes e código
 ## Revisão visual (07/12/2026)
 - Base branca; laranja só em botões principais e detalhes; fundos intermediários (areia, pêssego, névoa, creme). Cores em `:root`, no `css/style.css`.
 - Fotos gratuitas do Unsplash, marcadas como "Foto ilustrativa". Não são da Apollo (ver `CREDITOS.md`).
-- Objetos 3D refeitos com borracha, cromo, ferro pintado e vinil. Imagens de reserva em `img/3d/` (usadas sem WebGL); se mudar `src3d/cena.js`, rode `npm run build:3d` e gere-as de novo.
+- Objetos 3D apoiados num chão com sombra, com movimento próprio (topo: anilhas rolam e o halter cai; musculação: repetição; funcional: swing; pilates: quique e aperto do anel; chamada final: anilha gira como moeda). Toque ou clique repete. Com "reduzir movimento" ligado no aparelho, ficam parados.
+- Materiais: borracha com marcas de uso, cromo, ferro pintado e vinil. Imagens de reserva em `img/3d/` (usadas sem WebGL); se mudar `src3d/cena.js`, rode `npm run build:3d` e gere-as de novo.
 - A medição do Lighthouse citada acima é da versão anterior, sem fotos: refaça depois de publicar.
