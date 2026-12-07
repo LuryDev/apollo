@@ -65,7 +65,7 @@ O site resolve a divergência dentro dele; falta alinhar o que está fora:
   painéis de modalidades que correm na horizontal (viram pilha vertical no celular), imagem fixa trocando na Estrutura,
   linha do tempo que se desenha e barra de progresso no topo (esta usa CSS `animation-timeline: scroll()` onde há suporte; JavaScript nos demais navegadores).
   Só `transform`, `opacity` e `clip-path`; 400 a 700 ms; respeita `prefers-reduced-motion`.
-- **Objetos 3D** (Three.js): anilha e halter no hero e na chamada final, halter, kettlebell e bola nas modalidades.
+- **Objetos 3D** (Three.js): anilhas e halter no hero (só em telas de computador, acima de 992 px) e anilhas na chamada final, halter, kettlebell e bola nas modalidades.
   Material fosco, sem brilho. Cada cena só liga quando aparece na tela. Em aparelhos **sem aceleração de GPU**
   o 3D espera a primeira rolagem ou toque, para não pesar; sem 3D, o desenho em traço ocupa o lugar.
   Para alterar as peças: edite `src3d/cena.js`, rode `npm install` e `npm run build` (gera `js/3d.js`).
@@ -92,6 +92,6 @@ CREDITOS.md         créditos de imagens, fontes e código
 ## Revisão visual (07/12/2026)
 - Visual original da Apollo (fundo escuro e blocos de laranja, azul e amarelo com cortes na diagonal), com as cores originais da logo. O laranja fica em botões e detalhes (a faixa é clara, musculação é clara e a chamada final é azul). Cores em `:root`, no `css/style.css`, e em `COR`, no `src3d/cena.js`.
 - Fotos gratuitas do Unsplash, marcadas como "Foto ilustrativa". Não são da Apollo (ver `CREDITOS.md`).
-- Objetos 3D apoiados num chão com sombra, com movimento próprio (topo: anilhas rolam e o halter cai; musculação: repetição; funcional: swing; pilates: quique e aperto do anel; chamada final: anilha gira como moeda). Toque ou clique repete. Com "reduzir movimento" ligado no aparelho, ficam parados.
+- Objetos 3D apoiados num chão com sombra, com movimento próprio (topo, só no computador: anilhas rolam e o halter cai; musculação: repetição; funcional: swing; pilates: quique e aperto do anel; chamada final: anilha gira como moeda). Toque ou clique repete. Com "reduzir movimento" ligado no aparelho, ficam parados.
 - Materiais: borracha com marcas de uso, cromo, ferro pintado e vinil. Imagens de reserva em `img/3d/` (usadas sem WebGL); se mudar `src3d/cena.js`, rode `npm run build:3d` e gere-as de novo.
 - A medição do Lighthouse citada acima é da versão anterior, sem fotos: refaça depois de publicar.
