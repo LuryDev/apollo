@@ -1,22 +1,22 @@
 # Créditos
 
 ## Imagens
-Este pacote **não inclui fotos de banco de imagens**. O ambiente em que o site foi montado não tinha acesso
-a Unsplash, Pexels ou Pixabay, e as fotos reais da Apollo são prioridade de qualquer forma.
-Tudo que aparece como imagem hoje é desenho próprio:
+Fotos **ilustrativas** de banco gratuito (Unsplash), recortadas, convertidas para WebP e algumas clareadas.
+Nenhuma é da Academia Apollo. Substitua pelas fotos reais assim que houver.
 
-- ícones em traço (halter, kettlebell, bola de pilates, cronômetro, pino, WhatsApp, Instagram): SVG feito para este site;
-- objetos 3D (anilha, halter, kettlebell, bola e anel de pilates): modelados em código com Three.js;
-- `img/og.png` (imagem de compartilhamento) e `favicon.svg`: feitos para este site.
-
-Quando entrarem fotos, registre aqui e copie o resumo para `creditosFotos` em `js/dados.js` (aparece no rodapé).
-
-| Arquivo | Origem (site e link) | Autor | Licença |
+| Arquivo | Origem | Autor | Licença |
 |---|---|---|---|
-| (vazio) | | | |
+| img/hero.webp | https://unsplash.com/photos/a-large-gym-with-a-lot-of-machines-w7jYaN7GqyA | Ambitious Studio / Rick Barrett | Unsplash License |
+| img/musculacao.webp | https://unsplash.com/photos/a-gym-filled-with-lots-of-exercise-equipment-GNWUPn44-eg | Jinish Shah | Unsplash License |
+| img/funcional.webp | https://unsplash.com/photos/black-and-yellow-exercise-equipments-2e4lbLTqPIo | Samuel Girven | Unsplash License |
+| img/pilates.webp | https://unsplash.com/photos/woman-does-pilates-exercise-on-a-reformer-machine-aY5uOJ2o96g | Roxana Popovici | Unsplash License |
+| img/sala-musculacao.webp | https://unsplash.com/photos/modern-gym-with-treadmills-and-exercise-equipment-M60S0E3XuM8 | Palak Pitroda | Unsplash License |
+| img/espaco-funcional.webp | https://unsplash.com/photos/a-gym-with-a-barbell-and-weight-plates-AzX5iNFYBMY | Eduardo Cano Photo Co. | Unsplash License |
+| img/studio-pilates.webp | https://unsplash.com/photos/a-room-filled-with-lots-of-machines-and-a-plant-7UoAoaVVyRE | Ahmet Kurt | Unsplash License |
+| img/planos.webp | https://unsplash.com/photos/a-gym-with-exercise-equipment-WmfcbtR2uuU | Birk Enwald | Unsplash License |
+| img/recepcao.webp | Unsplash, arquivo photo-1470290378698-263fa7ca60ab (https://unsplash.com/s/photos/receptionist) | Kirill | Unsplash License (listada como gratuita na busca) |
 
-Use só fotos com licença que permita uso comercial sem atribuição obrigatória (Unsplash License, Pexels License
-ou Pixabay Content License), em WebP. Não apresente fotos de banco como se fossem da Apollo.
+Desenho próprio: ícones em traço, objetos 3D (Three.js) e suas imagens em `img/3d/`, `img/og.png` e `favicon.svg`.
 
 ## Fontes (hospedadas junto do site, em `fonts/`)
 - Barlow Condensed, Jeremy Tribby. Licença SIL OFL 1.1.

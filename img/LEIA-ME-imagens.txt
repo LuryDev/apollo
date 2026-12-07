@@ -1,8 +1,15 @@
 Coloque aqui as imagens do site. Nomes sugeridos (depois, é só apontar em js/dados.js):
 
   logo.png        logo da Apollo SEM o enfeite de Natal (pedir ao dono). Em dados.js: logo: "img/logo.png"
-  hero.webp       foto grande da estrutura (1920x1080).   Em dados.js: fotos.hero: "img/hero.webp"
-  musculacao.webp, funcional.webp, pilates.webp, recepcao.webp   fotos das modalidades e da estrutura
+  As fotos atuais são ILUSTRATIVAS (Unsplash). Para trocar pelas reais, salve por cima com o mesmo nome:
+
+  hero.webp              topo do site (vertical, ex.: 1200x1500)
+  musculacao.webp, funcional.webp, pilates.webp           modalidades (vertical 4:5, ex.: 1000x1250)
+  sala-musculacao.webp, espaco-funcional.webp,
+  studio-pilates.webp, recepcao.webp                      estrutura (horizontal 4:3, ex.: 1400x1050)
+  planos.webp            seção de planos (horizontal 4:3)
+  3d/*.webp              imagens de reserva dos objetos 3D (geradas, não precisa trocar)
+  Quando TODAS forem reais: em js/dados.js, fotosIlustrativas: false e creditosFotos: "".
   prof-nome.webp  retratos dos professores
 
 Dica: salve em WebP (squoosh.app converte de graça), largura máxima 1600 px, até ~200 KB cada.

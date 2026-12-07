@@ -9,6 +9,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const selo = () => (SITE.fotosIlustrativas ? '<span class="selo-foto">Foto ilustrativa</span>' : '');
   const ico = (n, cls = '') => `<svg class="i ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -78,7 +79,11 @@
       const box = $('[data-aviso]'); $('[data-aviso-texto]', box).textContent = S.aviso; box.hidden = false;
       $('[data-aviso-fechar]', box).addEventListener('click', () => { box.hidden = true; });
     }
-    if (S.fotos && S.fotos.hero) { const im = $('[data-hero-foto]'); im.src = S.fotos.hero; im.hidden = false; im.dataset.px = '0.15'; }
+    const im = $('[data-hero-foto]');
+    const fotoTopo = S.fotos && S.fotos.hero;
+    if (!fotoTopo) im.hidden = true;
+    else if (im.getAttribute('src') !== fotoTopo) im.src = fotoTopo;
+    $('[data-selo-hero]').hidden = !(fotoTopo && S.fotosIlustrativas);
     if (S.creditosFotos) { const c = $('[data-creditos]'); c.textContent = S.creditosFotos; c.hidden = false; }
 
     // endereço do site para o Google (canonical e Open Graph)
@@ -137,7 +142,7 @@
     const itens = m.aulas.map((a) => `<li><span>${esc(diasTxt(a.dias))}${a.nome ? `, ${esc(a.nome)}` : ''}</span><time datetime="${esc(a.hora)}">${esc(hora(a.hora))}</time></li>`).join('');
     return `<ul class="painel-aulas rv" aria-label="Horários das aulas de ${esc(m.nome)}">${itens}</ul>`;
   }
-  const cenaHtml = (obj) => `<div class="cena" data-cena="${esc(obj)}" aria-hidden="true"><svg class="cena-fallback" viewBox="0 0 48 48"></svg><canvas></canvas></div>`;
+  const cenaHtml = (obj) => `<div class="cena" data-cena="${esc(obj)}" aria-hidden="true"><img class="cena-fallback" src="img/3d/${esc(obj)}.webp" alt="" loading="lazy" decoding="async"><canvas></canvas></div>`;
 
   function renderModalidades() {
     modTrilho.innerHTML = mods.map((m, i) => `
@@ -148,12 +153,10 @@
           ${aulasHtml(m)}
           <a class="btn btn-wa rv" data-wa data-msg="Olá! Quero saber mais sobre ${esc(m.nome.toLowerCase())} na Apollo."><span>${ico('wa')}Falar sobre ${esc(m.nome.toLowerCase())}</span></a>
         </div>
-        <div class="painel-vis">
-          ${m.foto ? `<img class="foto" src="${esc(m.foto)}" alt="" loading="lazy" decoding="async">` : `<div class="vis-arte" aria-hidden="true">${ico(m.icone)}</div>`}
-          ${cenaHtml(m.objeto)}
+        <div class="painel-vis${m.foto ? ' com-foto' : ''}">
+          ${m.foto ? `<div class="moldura"><img class="foto" src="${esc(m.foto)}" alt="" loading="lazy" decoding="async">${selo()}${cenaHtml(m.objeto)}</div>` : cenaHtml(m.objeto)}
         </div>
       </article>`).join('');
-    $$('.cena-fallback', modTrilho).forEach((sv, i) => { sv.innerHTML = `<use href="#i-${mods[i].icone}"/>`; });
     $('[data-mod-nav]').innerHTML = mods.map((m, i) => `<li><button type="button" data-ir="${i}" ${i === 0 ? 'aria-current="true"' : ''}>${esc(m.nome)}</button></li>`).join('');
     $('[data-mod-nav]').addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-ir]'); if (!b) return;
@@ -191,7 +194,7 @@
   const palco = $('[data-est-palco]');
   const blocos = $('[data-est-blocos]');
   function arte(e) {
-    return e.foto ? `<img src="${esc(e.foto)}" alt="" loading="lazy" decoding="async">` : ico(e.icone);
+    return e.foto ? `<img src="${esc(e.foto)}" alt="" loading="lazy" decoding="async">${selo()}` : ico(e.icone);
   }
   function renderEstrutura() {
     palco.innerHTML = S.estrutura.map((e, i) => `<div class="est-item c-${esc(e.cor)}" data-i="${i}"><div class="arte">${arte(e)}</div></div>`).join('');
@@ -226,12 +229,13 @@
         `<div class="acoes" style="margin-top:2rem"><a class="btn btn-escuro" data-wa data-msg="Olá! Quero contratar um plano da Apollo."><span>${ico('wa')}Falar no WhatsApp</span></a></div>`;
     } else {
       corpo.innerHTML = `
-        <div class="planos-vazio">
-          <p class="gigante rv">Planos sob consulta</p>
-          <div class="rv">
+        <div class="planos-vazio rv">
+          <div class="planos-vazio-txt">
+            <p class="gigante">Planos sob consulta</p>
             <p>Chame a Apollo no WhatsApp e receba os planos atualizados.</p>
-            <a class="btn btn-escuro" style="margin-top:1.25rem" data-wa data-msg="Olá! Quero receber os planos da Apollo."><span>${ico('wa')}Receber os planos no WhatsApp</span></a>
+            <a class="btn btn-escuro" data-wa data-msg="Olá! Quero receber os planos da Apollo."><span>${ico('wa')}Receber os planos no WhatsApp</span></a>
           </div>
+          ${S.fotos.planos ? `<figure><img src="${esc(S.fotos.planos)}" alt="" loading="lazy" decoding="async">${selo()}</figure>` : ''}
         </div>`;
     }
     const c = S.convenios || {};
@@ -325,7 +329,14 @@
         const semHorarios = filtro !== 'todas' ? !(m.aulas && m.aulas.length) : false;
         lista = `<p class="hor-nota">${semHorarios ? `Horários de ${esc(m.nome.toLowerCase())}: peça no WhatsApp.` : 'Sem aulas neste dia.'}</p>`;
       }
-      alvo.innerHTML = `<div><h3>${NOME_DIA[dia]}</h3><p class="hor-func">${func}</p></div><div>${lista}</div>`;
+      const semana = [1, 2, 3, 4, 5, 6, 0].map((k) => {
+        const y = f[DIAS[k]];
+        const t = !y ? 'Consulte' : y.fechado ? 'Fechado' : `${hora(y.abre)} às ${hora(y.fecha)}`;
+        return `<li><span>${NOME_DIA[k]}</span><b>${t}</b></li>`;
+      }).join('');
+      alvo.innerHTML = `<div class="hor-hoje"><h3>${NOME_DIA[dia]}</h3><p class="hor-func">${func}</p>${lista}
+        <a class="btn" href="${zap('Olá! Quero saber os horários das aulas da Apollo.')}" target="_blank" rel="noopener"><span>${ico('wa')}Perguntar os horários das aulas</span></a></div>
+        <ul class="hor-semana" aria-label="Horário da semana">${semana}</ul>`;
     }
     painel.addEventListener('click', (ev) => {
       const a = ev.target.closest('.aba'), c = ev.target.closest('.chip');

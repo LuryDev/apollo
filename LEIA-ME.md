@@ -21,7 +21,7 @@ mostrar "chame no WhatsApp"; nada é inventado.
 | Quero... | Onde mexer |
 |---|---|
 | Mudar WhatsApp, endereço, nota do Google | `whatsapp`, `endereco`, `google` |
-| Avisar sobre feriado | `aviso: "texto"` (faixa amarela no topo; vazio = some) |
+| Avisar sobre feriado | `aviso: "texto"` (faixa clara no topo; vazio = some) |
 | Horário de funcionamento (liga o "Aberto agora") | `funcionamento` |
 | Horários das aulas | `modalidades[].aulas` |
 | Mostrar planos e valores | `planos.mostrar: true` e preencher `planos.lista` |
@@ -30,7 +30,7 @@ mostrar "chame no WhatsApp"; nada é inventado.
 | Avaliações reais do Google | `avaliacoes` (cole nome, texto e estrelas) |
 | Aula experimental / avaliação física | `primeiraVez` |
 | Aplicativo do aluno | `aplicativo.mostrar` e `aplicativo.texto` |
-| Trocar os desenhos por fotos | `fotos.hero`, `modalidades[].foto`, `estrutura[].foto` (ver `img/LEIA-ME-imagens.txt`) |
+| Trocar as fotos | `fotos.hero`, `fotos.planos`, `modalidades[].foto`, `estrutura[].foto` (ver `img/LEIA-ME-imagens.txt`). Com todas reais, `fotosIlustrativas: false` |
 
 Em `exemplos/dados-preenchido.js` há um exemplo com tudo ligado (valores fictícios) para ver como fica.
 
@@ -88,3 +88,9 @@ img/                og.png e, depois, logo e fotos
 exemplos/           dados de exemplo preenchidos
 CREDITOS.md         créditos de imagens, fontes e código
 ```
+
+## Revisão visual (07/12/2026)
+- Base branca; laranja só em botões principais e detalhes; fundos intermediários (areia, pêssego, névoa, creme). Cores em `:root`, no `css/style.css`.
+- Fotos gratuitas do Unsplash, marcadas como "Foto ilustrativa". Não são da Apollo (ver `CREDITOS.md`).
+- Objetos 3D refeitos com borracha, cromo, ferro pintado e vinil. Imagens de reserva em `img/3d/` (usadas sem WebGL); se mudar `src3d/cena.js`, rode `npm run build:3d` e gere-as de novo.
+- A medição do Lighthouse citada acima é da versão anterior, sem fotos: refaça depois de publicar.

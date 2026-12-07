@@ -38,8 +38,12 @@ const SITE = {
   aviso: "",
 
   // Fotos grandes (ver CREDITOS.md). Vazio = o site usa as ilustrações em linha.
+  // ATENÇÃO: as fotos atuais são de banco gratuito (Unsplash). O site as marca como "Foto ilustrativa".
+  // Depois de trocar TODAS por fotos reais da Apollo, mude fotosIlustrativas para false e limpe creditosFotos.
+  fotosIlustrativas: true,
   fotos: {
-    hero: ""                                       // ex.: "img/hero.webp" (foto real da estrutura é prioridade)
+    hero: "img/hero.webp",
+    planos: "img/planos.webp"
   },
 
   // Horário de funcionamento (fonte: página da Apollo no TotalPass).
@@ -55,17 +59,17 @@ const SITE = {
   //   { dias: ["seg","qua","sex"], hora: "07:00", nome: "Turma da manhã" }   (nome é opcional)
   modalidades: [
     {
-      id: "musculacao", nome: "Musculação", cor: "laranja", objeto: "halter", icone: "halter", foto: "",
+      id: "musculacao", nome: "Musculação", cor: "laranja", objeto: "halter", icone: "halter", foto: "img/musculacao.webp",
       descricao: "Aparelhos e pesos livres para ganhar força, massa e condicionamento no seu ritmo.",
       aulas: []
     },
     {
-      id: "funcional", nome: "Funcional", cor: "azul", objeto: "kettlebell", icone: "kettlebell", foto: "",
+      id: "funcional", nome: "Funcional", cor: "azul", objeto: "kettlebell", icone: "kettlebell", foto: "img/funcional.webp",
       descricao: "Treino que trabalha o corpo inteiro em movimentos do dia a dia: força, resistência, coordenação e fôlego.",
       aulas: []
     },
     {
-      id: "pilates", nome: "Pilates", cor: "amarelo", objeto: "bola", icone: "bola", foto: "",
+      id: "pilates", nome: "Pilates", cor: "amarelo", objeto: "bola", icone: "bola", foto: "img/pilates.webp",
       descricao: "Pilates com aparelhos, com foco em postura, flexibilidade e controle do movimento.",
       aulas: []
     }
@@ -73,10 +77,10 @@ const SITE = {
 
   // Estrutura (galeria que troca a imagem ao rolar). Troque "foto" pelas fotos reais. [CONFIRMAR textos]
   estrutura: [
-    { titulo: "Sala de musculação", texto: "Aparelhos e pesos livres para treinar força, massa e condicionamento.", icone: "halter", cor: "laranja", foto: "" },
-    { titulo: "Espaço funcional", texto: "Área aberta para treinos em circuito, com o peso do corpo e acessórios.", icone: "kettlebell", cor: "azul", foto: "" },
-    { titulo: "Studio de pilates", texto: "Aparelhos de pilates em um ambiente reservado para as aulas.", icone: "bola", cor: "amarelo", foto: "" },
-    { titulo: "Recepção", texto: "Quem chega é recebido pela equipe da Apollo e tira as dúvidas antes de começar.", icone: "cronometro", cor: "papel", foto: "" }
+    { titulo: "Sala de musculação", texto: "Aparelhos e pesos livres para treinar força, massa e condicionamento.", icone: "halter", cor: "laranja", foto: "img/sala-musculacao.webp" },
+    { titulo: "Espaço funcional", texto: "Área aberta para treinos em circuito, com o peso do corpo e acessórios.", icone: "kettlebell", cor: "azul", foto: "img/espaco-funcional.webp" },
+    { titulo: "Studio de pilates", texto: "Aparelhos de pilates em um ambiente reservado para as aulas.", icone: "bola", cor: "amarelo", foto: "img/studio-pilates.webp" },
+    { titulo: "Recepção", texto: "Quem chega é recebido pela equipe da Apollo e tira as dúvidas antes de começar.", icone: "cronometro", cor: "papel", foto: "img/recepcao.webp" }
   ],
 
   // Planos e mensalidades. DESLIGADO até a academia autorizar.
@@ -101,7 +105,7 @@ const SITE = {
   primeiraVez: { aulaExperimental: false, avaliacaoFisica: false },
 
   // Créditos de fotos de banco de imagem (aparece no rodapé). Ex.: "Fotos: Unsplash e Pexels." Vazio = não aparece.
-  creditosFotos: "",
+  creditosFotos: "Fotos ilustrativas: Unsplash.",
 
   // Avaliações reais, coladas do Google pelo dono. Vazio = o carrossel não aparece.
   // { nome: "Nome do aluno", texto: "Texto da avaliação", estrelas: 5, quando: "há 2 meses" }
