@@ -92,6 +92,56 @@ const SITE = {
   },
 
   // TotalPass: a Apollo tem página de academia parceira lá, então está ligado. Wellhub: [CONFIRMAR].
+  // Guia "Qual treino é pra você?": regras PROVISÓRIAS. Cada resposta soma pontos nas modalidades;
+  // a de maior pontuação vira a sugestão, e as duas seguintes são alternativas. Confirmar com a equipe antes de publicar.
+  guiaPlano: {
+    perguntas: [
+      { id: "vezes", pergunta: "Quantas vezes por semana você quer treinar?", opcoes: [
+        { v: "2", t: "2 vezes" }, { v: "3", t: "3 vezes" }, { v: "4", t: "4 vezes" }, { v: "5", t: "5 vezes" } ] },
+      { id: "objetivo", pergunta: "O que mais importa agora?", opcoes: [
+        { v: "forca", t: "Ganhar força e massa" }, { v: "emagrecer_massa", t: "Emagrecer e ganhar massa" },
+        { v: "disposicao", t: "Emagrecer e ganhar disposição" }, { v: "postura", t: "Melhorar postura e mobilidade" },
+        { v: "zero", t: "Começar do zero" } ] },
+      { id: "estilo", pergunta: "Prefere treinar sozinho, em grupo ou com acompanhamento?", opcoes: [
+        { v: "sozinho", t: "Sozinho (musculação livre)" }, { v: "grupo", t: "Aulas em grupo" }, { v: "personal", t: "Com personal" } ] },
+      { id: "experiencia", pergunta: "Como você está hoje?", opcoes: [
+        { v: "iniciante", t: "Nunca treinei ou faz tempo" }, { v: "intermediario", t: "Treino há alguns meses" },
+        { v: "avancado", t: "Treino há anos" } ] }
+    ],
+    modalidades: {
+      musculacao:   { nome: "Musculação", texto: "Foco em força e ganho de massa, com treino orientado pela equipe no primeiro dia." },
+      funcional:    { nome: "Funcional", texto: "Treino de corpo inteiro para condicionamento, disposição e gasto de energia." },
+      pilates:      { nome: "Pilates", texto: "Trabalho de postura, mobilidade e controle do movimento, em qualquer ritmo." },
+      experimental: { nome: "Primeira visita", texto: "Conhecer a academia e sentir o ritmo antes de decidir." },
+      personal:     { nome: "Personal", texto: "Acompanhamento individual, com frequência e carga ajustadas a você." }
+    },
+    pontos: {
+      objetivo: {
+        forca:           { musculacao: 3, personal: 1 },
+        emagrecer_massa: { musculacao: 3, funcional: 2 },
+        disposicao:      { funcional: 3, musculacao: 2 },
+        postura:         { pilates: 3, funcional: 1 },
+        zero:            { experimental: 3, funcional: 1, pilates: 1 }
+      },
+      estilo: {
+        sozinho:  { musculacao: 2 },
+        grupo:    { funcional: 2, pilates: 1 },
+        personal: { personal: 3 }
+      },
+      experiencia: {
+        iniciante:     { experimental: 2, pilates: 1 },
+        intermediario: {},
+        avancado:      { musculacao: 1 }
+      },
+      vezes: {
+        "2": { pilates: 1, experimental: 1 },
+        "3": {},
+        "4": { musculacao: 1, funcional: 1 },
+        "5": { musculacao: 1, funcional: 1 }
+      }
+    }
+  },
+
   convenios: { totalPass: true, wellhub: false },
 
   // Aplicativo do aluno (há um post de novidade no Instagram). Só ligue depois de confirmar.

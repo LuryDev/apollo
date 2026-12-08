@@ -464,6 +464,35 @@ p { max-width: 62ch; }
   .laje { top: 0; height: max(40svh, 17rem); -webkit-mask-image: linear-gradient(#000 55%, transparent 92%); mask-image: linear-gradient(#000 55%, transparent 92%); }
 }
 
+
+/* ---------- qual treino é pra você (guia) ---------- */
+.guia { background: var(--preto); color: var(--papel); padding-block: clamp(4rem, 8vw, 6.5rem); }
+.guia-lead { color: var(--mudo); max-width: 34rem; margin: -.8rem 0 2rem; font-size: 1.1rem; }
+.guia-caixa { max-width: 46rem; }
+.guia-prog { display: flex; gap: .4rem; margin-bottom: 1.4rem; }
+.guia-prog span { flex: 1; height: 6px; background: #2A2A35; }
+.guia-prog span.ok { background: var(--laranja); }
+.guia-passo { border: 0; padding: 0; margin: 0; min-width: 0; }
+.guia-pergunta { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1; margin-bottom: 1.1rem; padding: 0; }
+.guia-opcoes { display: grid; gap: .6rem; }
+@media (min-width: 40rem) { .guia-opcoes { grid-template-columns: 1fr 1fr; } }
+.guia-opcoes button { font: inherit; font-weight: 700; text-align: left; cursor: pointer; background: #15151E; color: var(--papel); border: 2px solid #2A2A35; padding: 1rem 1.1rem; transition: border-color .15s, background .15s; }
+.guia-opcoes button:hover, .guia-opcoes button:focus-visible { border-color: var(--laranja); outline: none; }
+.guia-opcoes button[aria-pressed="true"] { border-color: var(--laranja); background: #241A10; }
+.guia-voltar { background: none; border: 0; color: var(--mudo); font: inherit; text-decoration: underline; cursor: pointer; padding: .6rem 0; margin-top: .8rem; }
+.guia-res { display: grid; gap: .9rem; background: #15151E; border-left: .6rem solid var(--laranja); padding: clamp(1.2rem, 3vw, 2rem); }
+.guia-res h3 { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: .95; color: var(--amarelo); margin: 0; }
+.guia-res p { margin: 0; color: #E4E4EC; }
+.guia-res .btn-wa { justify-self: start; background: var(--laranja); color: var(--preto); }
+.guia-res .btn-wa:hover { background: var(--amarelo); }
+.guia-alt-t { font-weight: 800; margin-top: .4rem !important; }
+.guia-alt { display: grid; gap: .5rem; }
+.guia-alt a { display: block; background: var(--preto); border: 2px solid #2A2A35; padding: .9rem 1rem; color: var(--papel); text-decoration: none; }
+.guia-alt a:hover, .guia-alt a:focus-visible { border-color: var(--azul); outline: none; }
+.guia-alt strong { display: block; color: var(--amarelo); }
+.guia-alt span { font-size: .95rem; color: #E4E4EC; }
+.guia-aviso { font-size: .85rem; color: var(--mudo) !important; }
+
 /* ---------- movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

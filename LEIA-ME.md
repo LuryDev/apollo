@@ -65,6 +65,7 @@ O site resolve a divergência dentro dele; falta alinhar o que está fora:
   painéis de modalidades que correm na horizontal (viram pilha vertical no celular), imagem fixa trocando na Estrutura,
   linha do tempo que se desenha e barra de progresso no topo (esta usa CSS `animation-timeline: scroll()` onde há suporte; JavaScript nos demais navegadores).
   Só `transform`, `opacity` e `clip-path`; 400 a 700 ms; respeita `prefers-reduced-motion`.
+- **Qual treino é pra você?** (seção depois de Planos): 4 perguntas que sugerem uma modalidade e duas alternativas, com botão de WhatsApp. As regras ficam em `guiaPlano` no `js/dados.js` (provisórias: a equipe confirma antes de publicar).
 - **Objetos 3D** (Three.js): anilhas e halter no hero (só em telas de computador, acima de 992 px) e anilhas na chamada final, halter, kettlebell e bola nas modalidades.
   Material fosco, sem brilho. Cada cena só liga quando aparece na tela. Em aparelhos **sem aceleração de GPU**
   o 3D espera a primeira rolagem ou toque, para não pesar; sem 3D, o desenho em traço ocupa o lugar.

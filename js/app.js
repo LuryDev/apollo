@@ -247,6 +247,63 @@
     }
   }
 
+  /* ---------- qual treino é pra você (guia de 4 perguntas) ---------- */
+  function renderGuia() {
+    const G = S.guiaPlano, caixa = $('[data-guia-caixa]');
+    if (!G || !caixa) return;
+    const resp = {};
+    let atual = 0;
+    const link = (k, freq) => {
+      const nome = G.modalidades[k].nome.toLowerCase();
+      const msg = `Olá! Vim pelo site da Apollo: ${freq ? freq + ', ' : ''}interesse em ${nome}. Podem me passar mais informações?`;
+      return `https://wa.me/${S.whatsapp.numero}?text=${encodeURIComponent(msg)}`;
+    };
+    const ranking = () => {
+      const pts = Object.fromEntries(Object.keys(G.modalidades).map((k) => [k, 0]));
+      for (const id in resp) {
+        const tab = G.pontos[id] && G.pontos[id][resp[id]];
+        if (tab) for (const k in tab) pts[k] += tab[k];
+      }
+      const ordem = Object.keys(G.modalidades);
+      return ordem.sort((a, b) => pts[b] - pts[a] || ordem.indexOf(a) - ordem.indexOf(b));
+    };
+    const resultado = () => {
+      const [principal, ...alternativas] = ranking().slice(0, 3);
+      const freq = resp.vezes ? `${resp.vezes}x por semana` : '';
+      const m = G.modalidades[principal];
+      caixa.innerHTML = `
+        <div class="guia-res" aria-live="polite">
+          <h3>Sugestão: ${esc(m.nome)}</h3>
+          <p>${esc(m.texto)}${freq ? ` Frequência informada: ${esc(freq)}.` : ''}</p>
+          <div><a class="btn btn-wa" href="${link(principal, freq)}" target="_blank" rel="noopener"><span>${ico('wa')}Quero ${esc(m.nome.toLowerCase())} · chamar no WhatsApp</span></a></div>
+          ${alternativas.length ? `<p class="guia-alt-t">Também pode combinar com:</p>
+            <div class="guia-alt">${alternativas.map((k) => `<a href="${link(k, freq)}" target="_blank" rel="noopener"><strong>${esc(G.modalidades[k].nome)}</strong><span>${esc(G.modalidades[k].texto)}</span></a>`).join('')}</div>` : ''}
+          <p class="guia-aviso">${esc(G.aviso || 'Sugestão inicial. A avaliação com um professor define o plano de verdade.')}</p>
+          <button type="button" class="guia-voltar" data-refazer>Refazer</button>
+        </div>`;
+    };
+    const desenhar = () => {
+      if (atual >= G.perguntas.length) return resultado();
+      const p = G.perguntas[atual];
+      caixa.innerHTML = `
+        <div class="guia-prog" aria-hidden="true">${G.perguntas.map((_, i) => `<span class="${i < atual ? 'ok' : ''}"></span>`).join('')}</div>
+        <fieldset class="guia-passo">
+          <legend class="guia-pergunta">${esc(p.pergunta)}</legend>
+          <div class="guia-opcoes">${p.opcoes.map((o) => `<button type="button" data-v="${esc(o.v)}" aria-pressed="${resp[p.id] === o.v}">${esc(o.t)}</button>`).join('')}</div>
+        </fieldset>
+        ${atual > 0 ? '<button type="button" class="guia-voltar" data-voltar>← voltar</button>' : ''}`;
+    };
+    caixa.addEventListener('click', (ev) => {
+      const v = ev.target.closest('[data-v]');
+      if (v) { resp[G.perguntas[atual].id] = v.dataset.v; atual++; }
+      else if (ev.target.closest('[data-voltar]')) { atual--; }
+      else if (ev.target.closest('[data-refazer]')) { for (const k in resp) delete resp[k]; atual = 0; }
+      else return;
+      desenhar();
+    });
+    desenhar();
+  }
+
   /* ---------- professores ---------- */
   function renderProfessores() {
     const L = S.professores || [];
@@ -569,6 +626,7 @@
   renderModalidades();
   renderEstrutura();
   renderPlanos();
+  renderGuia();
   renderProfessores();
   renderPrimeiraVez();
   renderHorarios();
