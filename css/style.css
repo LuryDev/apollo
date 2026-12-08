@@ -503,6 +503,12 @@ p { max-width: 62ch; }
 .guia-alt span { font-size: .95rem; color: #E4E4EC; }
 .guia-aviso { font-size: .85rem; color: var(--mudo) !important; }
 
+/* atalho do topo para o guia de treino */
+.hero-guia { display: inline-block; margin-top: 1.1rem; color: #E4E4EC; font-size: .95rem; text-decoration: none; }
+.hero-guia strong { color: var(--amarelo); font-weight: 800; border-bottom: 2px solid var(--laranja); white-space: nowrap; }
+.hero-guia strong::after { content: " ↓"; }
+.hero-guia:hover strong, .hero-guia:focus-visible strong { color: var(--laranja); }
+
 /* ---------- movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
