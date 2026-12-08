@@ -262,7 +262,7 @@ p { max-width: 62ch; }
 }
 
 /* ---------- cortes na diagonal entre blocos de cor ---------- */
-.planos, .hor, .aval, .cta { margin-top: calc(var(--corte) * -1); padding-top: calc(var(--corte) + clamp(4rem, 8vw, 6.5rem)); clip-path: polygon(0 var(--corte), 100% 0, 100% 100%, 0 100%); }
+.planos, .guia, .hor, .aval, .cta { margin-top: calc(var(--corte) * -1); padding-top: calc(var(--corte) + clamp(4rem, 8vw, 6.5rem)); clip-path: polygon(0 var(--corte), 100% 0, 100% 100%, 0 100%); }
 
 /* ---------- PLANOS ---------- */
 .claro { background: var(--papel); color: var(--preto); }
@@ -466,8 +466,17 @@ p { max-width: 62ch; }
 
 
 /* ---------- qual treino é pra você (guia) ---------- */
-.guia { background: var(--preto); color: var(--papel); padding-block: clamp(4rem, 8vw, 6.5rem); }
-.guia-lead { color: var(--mudo); max-width: 34rem; margin: -.8rem 0 2rem; font-size: 1.1rem; }
+.guia { background: var(--preto); color: var(--papel); padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+.guia .wrap { display: grid; gap: 0 clamp(2rem, 5vw, 5rem); }
+.guia .h-sec { margin-bottom: 1.2rem; }
+.guia-caixa:focus-within .guia-pergunta, .guia-pergunta:focus, .guia-res h3:focus { outline: none; }
+@media (min-width: 62rem) {
+  .guia .wrap { grid-template-columns: .8fr 1.2fr; grid-template-areas: "tit caixa" "lead caixa" ". caixa"; align-items: start; }
+  .guia .h-sec { grid-area: tit; }
+  .guia-lead { grid-area: lead; margin: 0; }
+  .guia-caixa { grid-area: caixa; padding-top: .6rem; }
+}
+.guia-lead { color: var(--mudo); max-width: 34rem; margin: 0 0 2rem; font-size: 1.1rem; }
 .guia-caixa { max-width: 46rem; }
 .guia-prog { display: flex; gap: .4rem; margin-bottom: 1.4rem; }
 .guia-prog span { flex: 1; height: 6px; background: #2A2A35; }
@@ -483,6 +492,7 @@ p { max-width: 62ch; }
 .guia-res { display: grid; gap: .9rem; background: #15151E; border-left: .6rem solid var(--laranja); padding: clamp(1.2rem, 3vw, 2rem); }
 .guia-res h3 { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: .95; color: var(--amarelo); margin: 0; }
 .guia-res p { margin: 0; color: #E4E4EC; }
+.guia-res .guia-voltar { justify-self: start; margin-top: 0; }
 .guia-res .btn-wa { justify-self: start; background: var(--laranja); color: var(--preto); }
 .guia-res .btn-wa:hover { background: var(--amarelo); }
 .guia-alt-t { font-weight: 800; margin-top: .4rem !important; }

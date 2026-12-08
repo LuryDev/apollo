@@ -282,7 +282,14 @@
           <button type="button" class="guia-voltar" data-refazer>Refazer</button>
         </div>`;
     };
-    const desenhar = () => {
+    let primeira = true;
+    const aposDesenhar = () => {
+      if (primeira) { primeira = false; return; }
+      const alvo = $('.guia-pergunta', caixa) || $('.guia-res h3', caixa);
+      if (alvo) { alvo.tabIndex = -1; alvo.focus({ preventScroll: true }); }
+    };
+    const desenhar = () => { desenharBase(); aposDesenhar(); };
+    const desenharBase = () => {
       if (atual >= G.perguntas.length) return resultado();
       const p = G.perguntas[atual];
       caixa.innerHTML = `

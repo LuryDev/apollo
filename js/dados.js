@@ -112,7 +112,7 @@ const SITE = {
       musculacao:   { nome: "Musculação", texto: "Foco em força e ganho de massa, com treino orientado pela equipe no primeiro dia." },
       funcional:    { nome: "Funcional", texto: "Treino de corpo inteiro para condicionamento, disposição e gasto de energia." },
       pilates:      { nome: "Pilates", texto: "Trabalho de postura, mobilidade e controle do movimento, em qualquer ritmo." },
-      experimental: { nome: "Primeira visita", texto: "Conhecer a academia e sentir o ritmo antes de decidir." },
+      experimental: { nome: "Conhecer a academia", texto: "Passar na Apollo, ver a estrutura e sentir o ritmo antes de decidir." },
       personal:     { nome: "Personal", texto: "Acompanhamento individual, com frequência e carga ajustadas a você." }
     },
     pontos: {
